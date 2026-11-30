@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const cfgFile = path.join(here, 'config.json');
+const cfgFile = path.resolve(here, process.env.PHOTO_ROTATE_CONFIG || 'config.json'); // env override is used by the tests
 if (!fs.existsSync(cfgFile)) { console.error('config.json ontbreekt: kopieer config.example.json naar config.json en pas root aan.'); process.exit(1); }
 export const cfg = JSON.parse(fs.readFileSync(cfgFile, 'utf8'));
 cfg.logDir = path.resolve(here, cfg.logDir ?? 'logs');
