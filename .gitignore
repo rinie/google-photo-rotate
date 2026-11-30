@@ -1,0 +1,8 @@
+node_modules/
+chrome-profile/
+logs/
+work/
+debug/
+config.json
+*.png
+*.jpg

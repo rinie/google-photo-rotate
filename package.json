@@ -1,0 +1,18 @@
+{
+  "name": "google-photo-rotate",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "scan": "node local.js scan",
+    "fix": "node local.js fix",
+    "sheet": "node local.js sheet",
+    "gphotos": "node gphotos.js"
+  },
+  "dependencies": {
+    "playwright": "^1.65.1",
+    "sharp": "^0.35.5"
+  },
+  "license": "MIT",
+  "description": "Lossless orientation fix for camera JPEGs, locally and in Google Photos"
+}

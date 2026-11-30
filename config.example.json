@@ -1,0 +1,20 @@
+{
+  "root": "D:\\Pictures",
+  "model": "DMC-FZ300",
+  "exiftool": "C:\\Program Files\\ExifTool\\exiftool.exe",
+  "jpegtran": "C:\\libjpeg-turbo64\\bin\\jpegtran.exe",
+  "logDir": "logs",
+  "workDir": "work",
+  "gphotos": {
+    "cdpUrl": "http://127.0.0.1:9222",
+    "searchUrl": "https://photos.google.com/search/",
+    "waitAfterSearchMs": 30000,
+    "waitAfterOpenMs": 2000,
+    "waitAfterRotateMs": 2500,
+    "maxDiff": 15,
+    "minMargin": 5,
+    "pauseBetweenSearchesMs": 3000,
+    "waitAfterStepMs": 1500,
+    "maxMisses": 40
+  }
+}
