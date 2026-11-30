@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
-import { cfg, folders, readFolder, folderDate, appendCsv, readCsv } from './lib.js';
+import { cfg, folders, readFolder, appendCsv, readCsv } from './lib.js';
 
 const g = cfg.gphotos;
 const args = process.argv.slice(2);
@@ -99,7 +99,6 @@ async function waitForLogin(page) {
 // the timeline with the arrow keys (ArrowLeft = newer, ArrowRight = older) and match on the file name
 // shown in the info panel plus the capture time in the page labels.
 
-let page;
 const loggedOut = () => !page.url().startsWith('https://photos.google.com');
 
 async function infoName() {
@@ -229,7 +228,7 @@ async function processPhoto(folder, m, url) {
 let browser;
 try { browser = await chromium.connectOverCDP(g.cdpUrl); }
 catch { console.log('Chrome niet gevonden op ' + g.cdpUrl + ' - start eerst start-chrome.cmd'); process.exit(1); }
-page = await browser.contexts()[0].newPage();
+const page = await browser.contexts()[0].newPage(); // used by the helper functions above (called only after this line)
 await page.setViewportSize({ width: 1400, height: 900 });
 await waitForLogin(page);
 

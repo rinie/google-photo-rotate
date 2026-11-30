@@ -7,12 +7,23 @@
     "scan": "node local.js scan",
     "fix": "node local.js fix",
     "sheet": "node local.js sheet",
-    "gphotos": "node gphotos.js"
+    "gphotos": "node gphotos.js",
+    "test": "node --test",
+    "lint": "eslint ."
   },
   "dependencies": {
     "playwright": "^1.65.1",
     "sharp": "^0.35.5"
   },
   "license": "MIT",
-  "description": "Lossless orientation fix for camera JPEGs, locally and in Google Photos"
+  "description": "Lossless orientation fix for camera JPEGs, locally and in Google Photos",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
 }

@@ -77,6 +77,15 @@ All runs log to `logs\*.csv` and can be resumed: files that are already done are
 - Google Photos changes its UI from time to time, so the selectors may need updates.
 - `notfound` usually means the photo was deleted from Google Photos.
 
+## Development
+
+```cmd
+npm run lint
+npm test
+```
+
+CI runs both on Node 22, 24 and 26 for every push and pull request. The tests cover the classification and CSV helpers and need no photos or external tools.
+
 ## License
 
 MIT
